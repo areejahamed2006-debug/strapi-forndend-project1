@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import SectionTitle from "./SectionTitle.jsx";
 import { portfolioFilters, sectionIntro } from "../data/siteData.js";
 
-const STRAPI_URL = "http://localhost:1337";
+const STRAPI_URL = import.meta.env.VITE_API_URL;
 
 // project-kulla image field-ai thedi, full url tharum
 const imageUrl = (project) => {

@@ -1,13 +1,13 @@
-const API_URL = "http://localhost:1337/api";
+const BASE_URL = import.meta.env.VITE_API_URL;
 
 export async function getPortfolio() {
   try {
     const response = await fetch(
-      `${API_URL}/portfolio-items?populate=*`
+      `${BASE_URL}/api/portfolio-items?populate=*`
     );
 
     if (!response.ok) {
-      throw new Error("Failed to fetch portfolio data");
+      throw new Error(`Failed to fetch portfolio data: ${response.status}`);
     }
 
     const result = await response.json();
@@ -18,13 +18,15 @@ export async function getPortfolio() {
       const imageData =
         data.image?.data?.attributes || data.image;
 
+      const url = imageData?.url;
+
       return {
         id: item.id,
         title: data.title,
         text: data.text,
         category: data.category,
-        image: imageData?.url
-          ? `http://localhost:1337${imageData.url}`
+        image: url
+          ? url.startsWith("http") ? url : `${BASE_URL}${url}`
           : ""
       };
     });
